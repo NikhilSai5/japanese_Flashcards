@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ProtectedApp from './components/ProtectedApp';
 import KanjiDashboard from './pages/KanjiDashboard';
 import N4KanjiDashboard from './pages/N4KanjiDashboard';
+import N3KanjiDashboard from './pages/N3KanjiDashboard';
 import GrammarPage from './pages/GrammarPage';
 import { AuthPage } from './pages/AuthPage';
 
@@ -29,6 +30,9 @@ function App() {
           <Route path="/n4" element={<ProtectedApp levelFilter="n4" />} />
           <Route path="/kanji" element={<KanjiDashboard />} />
           <Route path="/n4-kanji" element={<N4KanjiDashboard />} />
+          <Route path="/n3-kanji" element={<N3KanjiDashboard />} />
+          <Route path="/n3-kanji/reading" element={<N3KanjiDashboard initialMode="reading" />} />
+          <Route path="/n3-kanji/vocab" element={<N3KanjiDashboard initialMode="vocab" />} />
           <Route path="/grammar" element={<GrammarPage />} />
           <Route path="/login" element={<AuthPage />} />
         </Routes>

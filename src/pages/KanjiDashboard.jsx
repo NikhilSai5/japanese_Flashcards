@@ -491,13 +491,13 @@ export default function KanjiDashboard() {
           </button>
           <div className="progress-ring">
             <svg width="52" height="52" viewBox="0 0 52 52">
-              <circle className="bg" cx="26" cy="26" r="22" fill="none" strokeWidth="3"/>
+              <circle className="bg" cx="26" cy="26" r="22" fill="none" strokeWidth="3" />
               <circle className="fg" cx="26" cy="26" r="22" fill="none" strokeWidth="3"
-                strokeDasharray="138.2" strokeDashoffset={ringOffset} strokeLinecap="round"/>
+                strokeDasharray="138.2" strokeDashoffset={ringOffset} strokeLinecap="round" />
             </svg>
             <span>
               {currentIndex + 1}
-              <br/>
+              <br />
               <span style={{ fontSize: '0.5rem', color: 'var(--border)' }}>
                 {deck.length}
               </span>

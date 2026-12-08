@@ -901,13 +901,13 @@ header {
 }
 
 .navbar-inner {
-  max-width: 900px;
+  max-width: 1020px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 64px;
-  gap: 24px;
+  gap: 20px;
 }
 
 .navbar-brand h1 {
@@ -934,7 +934,7 @@ header {
   flex-direction: column;
   align-items: center;
   text-decoration: none;
-  padding: 8px 20px;
+  padding: 8px 14px;
   border-radius: 3px;
   transition: all 0.2s ease;
   position: relative;
@@ -4416,4 +4416,150 @@ header {
   font-family: 'Noto Sans JP', sans-serif;
   color: var(--red);
   font-size: 0.95rem;
+}
+
+/* ========================================================================
+   N3 KANJI FLASHCARD & CHAPTER TOPIC STYLES
+   ======================================================================== */
+
+.n3-card-top-right {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.n3-card-counter-inline {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--border);
+  white-space: nowrap;
+}
+
+.card-audio-btn.n3-audio-top-right {
+  position: static;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.n3-reading-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.n3-badge-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.n3-badge-pill.strokes {
+  background: #faf8f5;
+  color: var(--ink);
+}
+
+.n3-topic-caption {
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.n3-topic-caption-ch {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.n3-topic-caption-muted {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.n3-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.n3-topic-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  background: #fff;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.n3-topic-btn:hover {
+  background: #f0ede6;
+  border-color: var(--ink);
+}
+
+.n3-topic-btn.active {
+  background: #2b2623;
+  color: #fff;
+  border-color: #2b2623;
+}
+
+.n3-topic-num {
+  font-weight: 700;
+  font-size: 0.68rem;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.n3-topic-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+  .n3-topic-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -78,6 +78,14 @@ export default function Navbar() {
             <span className="navbar-link-en">N4 Kanji</span>
           </NavLink>
           <NavLink
+            to="/n3-kanji"
+            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
+            id="nav-n3-kanji"
+          >
+            <span className="navbar-link-jp">漢字</span>
+            <span className="navbar-link-en">N3 Kanji</span>
+          </NavLink>
+          <NavLink
             to="/grammar"
             className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
             id="nav-grammar"
