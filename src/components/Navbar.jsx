@@ -1,16 +1,38 @@
 import { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useVoice } from '../contexts/VoiceContext';
+
+const NAV_ITEMS = [
+  { to: '/n5', id: 'nav-n5', jp: '語彙', en: 'N5', badge: '1–25' },
+  { to: '/n4', id: 'nav-n4', jp: '語彙', en: 'N4', badge: '26–50' },
+  { to: '/kanji', id: 'nav-kanji', jp: '漢字', en: 'N5 Kanji' },
+  { to: '/n4-kanji', id: 'nav-n4-kanji', jp: '漢字', en: 'N4 Kanji' },
+  { to: '/n3-kanji', id: 'nav-n3-kanji', jp: '漢字', en: 'N3 Kanji' },
+  { to: '/grammar', id: 'nav-grammar', jp: '文法', en: 'Grammar' },
+];
+
+function getActiveItem(pathname) {
+  return NAV_ITEMS.find(
+    (item) => pathname === item.to || pathname.startsWith(`${item.to}/`)
+  );
+}
 
 export default function Navbar() {
   const { authUser, logout } = useAuth();
   const { selectedVoice, voices, voicesLoading, selectVoice, speed, changeSpeed, speak } = useVoice();
+  const { pathname } = useLocation();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
   const settingsRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+
+  const activeItem = getActiveItem(pathname);
 
   const handleLogout = async () => {
+    setMobileMenuOpen(false);
     await logout();
   };
 
@@ -32,13 +54,28 @@ export default function Navbar() {
       if (settingsRef.current && !settingsRef.current.contains(event.target)) {
         setSettingsOpen(false);
       }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    }
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
+        setSettingsOpen(false);
+        setMobileMenuOpen(false);
+      }
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   return (
     <nav className="navbar" id="main-navbar">
+    <nav className="navbar" id="main-navbar" ref={mobileMenuRef}>
       <div className="navbar-inner">
         <div className="navbar-brand">
           <h1>日本語 <span>Flash</span>cards</h1>
@@ -93,6 +130,20 @@ export default function Navbar() {
             <span className="navbar-link-jp">文法</span>
             <span className="navbar-link-en">Grammar</span>
           </NavLink>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
+              id={item.id}
+            >
+              <span className="navbar-link-jp">{item.jp}</span>
+              <span className="navbar-link-en">
+                {item.en}
+                {item.badge && <span className="navbar-level-badge"> {item.badge}</span>}
+              </span>
+            </NavLink>
+          ))}
         </div>
 
         <div className="navbar-auth">
@@ -108,11 +159,75 @@ export default function Navbar() {
               Login
             </NavLink>
           )}
+        <div className="navbar-right-controls">
+          <div className="navbar-auth">
+            {authUser ? (
+              <>
+                <span className="navbar-user" title={authUser?.username || authUser?.email}>
+                  {authUser?.username || authUser?.email}
+                </span>
+                <button onClick={handleLogout} className="navbar-logout-btn" id="nav-logout">
+                  Logout
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" className="navbar-login-btn" id="nav-login">
+                Login
+              </NavLink>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className={`navbar-mobile-trigger ${mobileMenuOpen ? 'open' : ''}`}
+            onClick={() => {
+              setMobileMenuOpen((prev) => !prev);
+              setSettingsOpen(false);
+            }}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            id="nav-mobile-toggle"
+          >
+            <span className="navbar-mobile-current">
+              {activeItem ? (
+                <>
+                  <span className="navbar-mobile-current-jp">{activeItem.jp}</span>
+                  <span>{activeItem.en}</span>
+                </>
+              ) : (
+                <span>Menu</span>
+              )}
+            </span>
+            <svg
+              className="navbar-mobile-chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {mobileMenuOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </>
+              ) : (
+                <polyline points="6 9 12 15 18 9"></polyline>
+              )}
+            </svg>
+          </button>
 
           <div className="navbar-settings" ref={settingsRef}>
             <button
               className="navbar-settings-btn"
               onClick={() => setSettingsOpen(!settingsOpen)}
+              onClick={() => {
+                setSettingsOpen((prev) => !prev);
+                setMobileMenuOpen(false);
+              }}
               aria-label="Settings"
               aria-expanded={settingsOpen}
               id="nav-settings"
@@ -197,6 +312,50 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="navbar-mobile-drawer" role="menu" aria-label="Study sections">
+          <div className="navbar-mobile-grid">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => `navbar-mobile-link ${isActive ? 'active' : ''}`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="navbar-mobile-link-jp">{item.jp}</span>
+                <span className="navbar-mobile-link-en">
+                  {item.en}
+                  {item.badge && <span className="navbar-level-badge"> {item.badge}</span>}
+                </span>
+              </NavLink>
+            ))}
+          </div>
+
+          <div className="navbar-mobile-footer">
+            {authUser ? (
+              <>
+                <span className="navbar-mobile-user" title={authUser?.username || authUser?.email}>
+                  {authUser?.username || authUser?.email}
+                </span>
+                <button type="button" onClick={handleLogout} className="navbar-logout-btn">
+                  Logout
+                </button>
+              </>
+            ) : (
+              <NavLink
+                to="/login"
+                className="navbar-login-btn"
+                style={{ width: '100%', textAlign: 'center' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Login / Sign Up
+              </NavLink>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

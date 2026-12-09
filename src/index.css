@@ -1003,10 +1003,17 @@ header {
   padding: 0 2px;
 }
 
+.navbar-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .navbar-auth {
   display: flex;
   align-items: center;
   gap: 12px;
+  gap: 10px;
 }
 
 .navbar-user {
@@ -1015,6 +1022,57 @@ header {
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-mobile-trigger {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--cream);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.navbar-mobile-trigger:hover,
+.navbar-mobile-trigger.open {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.navbar-mobile-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navbar-mobile-current-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.navbar-mobile-chevron {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.navbar-mobile-drawer {
+  display: none;
 }
 
 .navbar-guest {
@@ -1970,31 +2028,162 @@ header {
    RESPONSIVE - NAVBAR
    =========================== */
 @media (max-width: 600px) {
+@media (max-width: 920px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
   .navbar-inner {
     height: auto;
     padding: 12px 0;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    gap: 12px;
   }
 
   .navbar-brand h1 {
     font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   .navbar-link {
     padding: 6px 14px;
+    padding: 7px 10px;
   }
 
   .navbar-link-jp {
     font-size: 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(26, 18, 8, 0.08);
   }
 
+  .navbar-inner {
+    height: 54px;
+    gap: 8px;
+  }
+
+  .navbar-brand h1 {
+    font-size: 1.05rem;
+  }
+
+  .navbar-links,
   .navbar-auth {
     width: 100%;
-    justify-content: center;
+    display: none;
   }
 
+  .navbar-mobile-trigger {
+    display: inline-flex;
+  }
+
+  .navbar-settings-btn {
+    padding: 6px;
+  }
+
+  .navbar-settings-dropdown {
+    min-width: 0;
+    width: min(300px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    right: 0;
+  }
+
+  .navbar-mobile-drawer {
+    display: block;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 12px;
+    right: 12px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 4px 6px 0 var(--cream), 4px 6px 0 1px var(--border);
+    padding: 12px;
+    z-index: 190;
+    animation: settings-dropdown-in 0.15s ease;
+  }
+
+  .navbar-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .navbar-mobile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 10px 8px;
+    border: 1px solid rgba(26, 18, 8, 0.1);
+    border-radius: 6px;
+    background: #faf8f5;
+    transition: all 0.15s ease;
+  }
+
+  .navbar-mobile-link:hover {
+    border-color: var(--ink);
+    background: var(--cream);
+  }
+
+  .navbar-mobile-link.active {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .navbar-mobile-link-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .navbar-mobile-link.active .navbar-mobile-link-jp {
+    color: var(--paper);
+  }
+
+  .navbar-mobile-link-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .navbar-mobile-link.active .navbar-mobile-link-en {
+    color: var(--border);
+  }
+
+  .navbar-mobile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cream);
+  }
+
+  .navbar-mobile-user {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
   /* Kanji responsive */
   .kanji-hero {
     gap: 20px;
