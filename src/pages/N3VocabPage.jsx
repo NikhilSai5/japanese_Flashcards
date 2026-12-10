@@ -27,11 +27,6 @@ function loadMasteryProgress(storageKey) {
   }
 }
 
-function getDisplayWord(card) {
-  if (!card) return '';
-  return (card.kanji && card.kanji.trim()) || card.jp || '';
-}
-
 function getWordAudioText(card) {
   if (!card) return '';
   return (card.jp && card.jp.trim()) || card.kanji || '';
@@ -381,7 +376,7 @@ export default function N3VocabPage() {
     ? `W${singleDayEntry.week}·D${singleDayEntry.day}`
     : `${activeDayKeys.size} / ${visibleDayEntries.length}`;
 
-  const currentWordDisplay = getDisplayWord(currentCard);
+  const currentFrontWord = (currentCard?.jp && currentCard.jp.trim()) || currentCard?.kanji || '';
   const currentHasKanji = Boolean(currentCard?.kanji && currentCard.kanji.trim());
   const currentWordAudio = getWordAudioText(currentCard);
   const currentExampleAudio = getExampleAudioText(currentCard);
@@ -389,7 +384,8 @@ export default function N3VocabPage() {
     currentCard?.example_jp || currentCard?.example_reading || currentCard?.example_en
   );
 
-  const nextWordDisplay = getDisplayWord(nextCardData);
+  const nextFrontWord = (nextCardData?.jp && nextCardData.jp.trim()) || nextCardData?.kanji || '';
+  const nextHasKanji = Boolean(nextCardData?.kanji && nextCardData.kanji.trim());
 
   return (
     <>
@@ -631,8 +627,11 @@ export default function N3VocabPage() {
                               className="card-jp"
                               style={isReversed ? { fontFamily: "'DM Serif Display', serif", fontSize: '1.9rem' } : undefined}
                             >
-                              {isReversed ? nextCardData.en : nextWordDisplay}
+                              {isReversed ? nextCardData.en : nextFrontWord}
                             </div>
+                            {!isReversed && nextHasKanji && nextCardData.kanji !== nextFrontWord && (
+                              <div className="card-kanji">{nextCardData.kanji}</div>
+                            )}
                             <div className="n3v-meta-badge">
                               Week {nextCardData.week} · Day {nextCardData.day}
                               {nextCardData.topic ? ` · ${nextCardData.topic}` : ''}
@@ -721,8 +720,11 @@ export default function N3VocabPage() {
                             className="card-jp"
                             style={isReversed ? { fontFamily: "'DM Serif Display', serif", fontSize: '1.9rem' } : undefined}
                           >
-                            {isReversed ? currentCard?.en : currentWordDisplay}
+                            {isReversed ? currentCard?.en : currentFrontWord}
                           </div>
+                          {!isReversed && currentHasKanji && currentCard.kanji !== currentFrontWord && (
+                            <div className="card-kanji">{currentCard.kanji}</div>
+                          )}
                           <div className="n3v-meta-badge">
                             Week {currentCard?.week} · Day {currentCard?.day}
                             {currentCard?.topic ? ` · ${currentCard.topic}` : ''}
@@ -761,9 +763,9 @@ export default function N3VocabPage() {
                         {isReversed ? (
                           <>
                             <div className="n3v-back-word-row">
-                              <span className="n3v-back-main-jp">{currentWordDisplay}</span>
-                              {currentHasKanji && currentCard?.jp && currentCard.jp !== currentCard.kanji && (
-                                <span className="n3v-back-reading">（{currentCard.jp}）</span>
+                              <span className="n3v-back-main-jp">{currentFrontWord}</span>
+                              {currentHasKanji && currentCard.kanji !== currentFrontWord && (
+                                <span className="n3v-back-reading">（{currentCard.kanji}）</span>
                               )}
                             </div>
                             <div className="n3v-back-en-sub">{currentCard?.en}</div>
