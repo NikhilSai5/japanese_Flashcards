@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useVoice } from '../contexts/VoiceContext';
@@ -7,6 +6,7 @@ import { useVoice } from '../contexts/VoiceContext';
 const NAV_ITEMS = [
   { to: '/n5', id: 'nav-n5', jp: '語彙', en: 'N5', badge: '1–25' },
   { to: '/n4', id: 'nav-n4', jp: '語彙', en: 'N4', badge: '26–50' },
+  { to: '/n3', id: 'nav-n3', jp: '語彙', en: 'N3 Vocab' },
   { to: '/kanji', id: 'nav-kanji', jp: '漢字', en: 'N5 Kanji' },
   { to: '/n4-kanji', id: 'nav-n4-kanji', jp: '漢字', en: 'N4 Kanji' },
   { to: '/n3-kanji', id: 'nav-n3-kanji', jp: '漢字', en: 'N3 Kanji' },
@@ -65,7 +65,6 @@ export default function Navbar() {
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
@@ -74,7 +73,6 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="navbar" id="main-navbar">
     <nav className="navbar" id="main-navbar" ref={mobileMenuRef}>
       <div className="navbar-inner">
         <div className="navbar-brand">
@@ -82,54 +80,6 @@ export default function Navbar() {
         </div>
 
         <div className="navbar-links">
-          <NavLink
-            to="/n5"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-n5"
-          >
-            <span className="navbar-link-jp">語彙</span>
-            <span className="navbar-link-en">N5 <span className="navbar-level-badge">1–25</span></span>
-          </NavLink>
-          <NavLink
-            to="/n4"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-n4"
-          >
-            <span className="navbar-link-jp">語彙</span>
-            <span className="navbar-link-en">N4 <span className="navbar-level-badge">26–50</span></span>
-          </NavLink>
-          <NavLink
-            to="/kanji"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-kanji"
-          >
-            <span className="navbar-link-jp">漢字</span>
-            <span className="navbar-link-en">N5 Kanji</span>
-          </NavLink>
-          <NavLink
-            to="/n4-kanji"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-n4-kanji"
-          >
-            <span className="navbar-link-jp">漢字</span>
-            <span className="navbar-link-en">N4 Kanji</span>
-          </NavLink>
-          <NavLink
-            to="/n3-kanji"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-n3-kanji"
-          >
-            <span className="navbar-link-jp">漢字</span>
-            <span className="navbar-link-en">N3 Kanji</span>
-          </NavLink>
-          <NavLink
-            to="/grammar"
-            className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
-            id="nav-grammar"
-          >
-            <span className="navbar-link-jp">文法</span>
-            <span className="navbar-link-en">Grammar</span>
-          </NavLink>
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -146,19 +96,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="navbar-auth">
-          {authUser ? (
-            <>
-              <span className="navbar-user">{authUser?.username || authUser?.email}</span>
-              <button onClick={handleLogout} className="navbar-logout-btn" id="nav-logout">
-                Logout
-              </button>
-            </>
-          ) : (
-            <NavLink to="/login" className="navbar-login-btn" id="nav-login">
-              Login
-            </NavLink>
-          )}
         <div className="navbar-right-controls">
           <div className="navbar-auth">
             {authUser ? (
@@ -223,7 +160,6 @@ export default function Navbar() {
           <div className="navbar-settings" ref={settingsRef}>
             <button
               className="navbar-settings-btn"
-              onClick={() => setSettingsOpen(!settingsOpen)}
               onClick={() => {
                 setSettingsOpen((prev) => !prev);
                 setMobileMenuOpen(false);
